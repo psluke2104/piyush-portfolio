@@ -16,13 +16,133 @@ export const DATA = {
   name: "Piyush Singh",
   initials: "PS",
   url: "https://piyush-singh.vercel.app",
-  location: "United States",
-  locationLink: "https://www.google.com/maps/place/united+states",
+  location: "San Francisco, CA",
+  locationLink: "https://www.google.com/maps/place/san+francisco",
+  role: "Forward Deployed AI Engineer",
+  headline:
+    "I build LLM agents and put them into production inside other companies' systems.",
   description:
-    "AI/ML Engineer building production LLM systems, real-time voice AI pipelines, and distributed microservices. Published researcher in transformer-based computer vision.",
+    "Forward deployed AI engineer. I build LLM agents, ship them into customers' production environments, and build the evaluation that proves they work.",
   summary:
-    "I'm an AI/ML Engineer with 4+ years of experience shipping production-scale intelligent systems. Currently at [Webby Central LLC (Proactive.AI)](/#work), I build multi-agent voice AI platforms, RAG pipelines, and vision-language QC tools. Previously, I engineered serverless data pipelines at [Marriott International](/#work) and built high-throughput microservices at [Flipkart](/#work). I hold an [M.S. in Computer Science from the University of Florida](/#education) and have published [transformer research](https://arxiv.org/abs/2503.11893) from the ROBOPI Lab.",
-  avatarUrl: "/me.png",
+    "Right now that is at Motive Partners, where I work with the AI engineering team on agents that run the month-end financial close for private equity portfolio companies. Most of my time goes to the part that decides whether an agent gets trusted: testing every change with real inference against live ERP data, and proving the data underneath it is right.",
+  adaptability:
+    "Each engagement has been a new domain, a new stack and a new customer team: finance, healthcare and retail in 17 months, across voice, vision and text. I started as a backend engineer, published computer vision research, and still treat agents as a systems problem first.",
+  avatarUrl: "",
+  shipped: [
+    {
+      system: "Month-end close agents",
+      where: "Motive Partners, private equity",
+      since: "2026",
+      result: "900K+ rows verified per run, 20+ data defects caught before production",
+    },
+    {
+      system: "Voice agent platform",
+      where: "Top-100 US health system",
+      since: "2025",
+      result: "7 agents in 5 languages, call handling time down 60%",
+    },
+    {
+      system: "Product proof QC",
+      where: "National merchandise company",
+      since: "2025",
+      result: "52 inspection rules checked, about 70% of manual QC automated",
+    },
+    {
+      system: "Reservation data pipelines",
+      where: "Marriott International",
+      since: "2024",
+      result: "8,000+ properties served, batch runtime down 40%",
+    },
+  ],
+  timeline: [
+    {
+      dates: "Aug 2025 to now",
+      title: "Forward Deployed AI Engineer",
+      company: "Webby Central (Proactive.AI)",
+      href: "https://webbycentralllc.com",
+      engagements: [
+        {
+          name: "Deployed with Motive Partners",
+          dates: "since Jul 2026",
+          points: [
+            "Ship production LLM agents with the AI engineering team on AWS Bedrock that run the month-end financial close end to end: transaction analysis, accrual detection, reconciliation.",
+            "Test agents continuously against live ERP data through real-inference evaluation pipelines, so every change is proven on production data before release.",
+            "Own the verification layer: automated raw-versus-gold equivalence proofs over 900K+ rows per run, and SQL regression tooling that cut per-change verification from minutes to under 30 seconds.",
+            "Lead migration of 100+ production queries onto a governed, multi-tenant Snowflake data model, so one agent codebase serves multiple ERPs.",
+          ],
+        },
+        {
+          name: "Healthcare and retail clients",
+          dates: "Aug 2025 to Jul 2026",
+          points: [
+            "Architected a HIPAA-compliant voice platform for a top-100 US health system: 7 production agents in 5 languages calling 22 LLM tools over 50+ REST endpoints, grounded in verified medical policy via RAG.",
+            "Delivered a vision-language QC platform that validates 52 inspection rules per product proof and writes results back to order management. Fine-tuned open-weight models with LoRA where off-the-shelf models plateaued.",
+            "Built a multi-provider LLM abstraction layer with Model Context Protocol integration, reused across engagements.",
+          ],
+        },
+      ],
+    },
+    {
+      dates: "May 2024 to Aug 2025",
+      title: "Software Engineer",
+      company: "Marriott International",
+      href: "https://marriott.com",
+      engagements: [
+        {
+          name: "",
+          dates: "",
+          points: [
+            "Built serverless ETL on AWS Lambda and Spring Boot microservices that ingested multi-GB reservation data for analytics across 8,000+ properties.",
+            "Cut batch runtime 40% with asynchronous task design and caching, and held 99.9% uptime for analytics tooling.",
+          ],
+        },
+      ],
+    },
+    {
+      dates: "May 2021 to Jul 2022",
+      title: "Software Engineer",
+      company: "Flipkart",
+      href: "https://flipkart.com",
+      engagements: [
+        {
+          name: "",
+          dates: "",
+          points: [
+            "Built Java backend services handling 100K+ daily requests, including an aggregator across 15+ microservices and a rewards engine with a 30% conversion rate.",
+          ],
+        },
+      ],
+    },
+  ],
+  research: [
+    {
+      title: "UStyle: Depth-Guided Transformer for Underwater Image Enhancement",
+      venue: "arXiv, 2025",
+      href: "https://arxiv.org/abs/2503.11893",
+      note: "Built at the University of Florida RoboPI Lab. Uses estimated depth maps as structural priors for color correction and visibility restoration.",
+      codeHref: "https://github.com/uf-robopi/UStyle",
+    },
+    {
+      title: "Deep Learning Based Emotion Detection in an Online Class",
+      venue: "IEEE, 2022",
+      href: "https://ieeexplore.ieee.org/document/9752940",
+      note: "",
+      codeHref: "",
+    },
+  ],
+  stack: [
+    {
+      group: "Agents and LLMs",
+      items:
+        "Tool calling, multi-agent orchestration, MCP, RAG, agent evaluation, LangGraph, LangChain, AWS Bedrock, LoRA fine-tuning, PyTorch",
+    },
+    { group: "Languages", items: "Python, Java, SQL, Go, TypeScript" },
+    {
+      group: "Data and infrastructure",
+      items:
+        "AWS Lambda, Snowflake, dbt, Docker, Kubernetes, CI/CD, Spring Boot, REST APIs",
+    },
+  ],
   skills: [
     { name: "Python", icon: Python },
     { name: "Java", icon: Java },
@@ -35,12 +155,10 @@ export const DATA = {
     { name: "Docker", icon: Docker },
     { name: "Kubernetes", icon: Kubernetes },
   ],
-  navbar: [
-    { href: "/", icon: HomeIcon, label: "Home" },
-  ],
+  navbar: [{ href: "/", icon: HomeIcon, label: "Home" }],
   contact: {
-    email: "piyushsingh21042000@gmail.com",
-    tel: "+13527099403",
+    email: "piyushsingh2104@gmail.com",
+    tel: "",
     social: {
       GitHub: {
         name: "GitHub",
@@ -50,43 +168,30 @@ export const DATA = {
       },
       LinkedIn: {
         name: "LinkedIn",
-        url: "https://linkedin.com/in/piyush20002104",
+        url: "https://www.linkedin.com/in/piyush20002104",
         icon: Icons.linkedin,
         navbar: true,
       },
-      X: {
-        name: "X",
-        url: "https://x.com",
-        icon: Icons.x,
-        navbar: false,
-      },
-      Youtube: {
-        name: "Youtube",
-        url: "https://youtube.com",
-        icon: Icons.youtube,
-        navbar: false,
-      },
       email: {
         name: "Send Email",
-        url: "mailto:piyushsingh21042000@gmail.com",
+        url: "mailto:piyushsingh2104@gmail.com",
         icon: Icons.email,
         navbar: true,
       },
     },
   },
-
   work: [
     {
-      company: "Webby Central LLC",
+      company: "Webby Central (Proactive.AI)",
       href: "https://webbycentralllc.com",
-      badges: ["Proactive.AI"],
-      location: "Walpole, MA",
-      title: "AI/ML Engineer",
-      logoUrl: "/webby.png",
+      badges: [],
+      location: "San Francisco Bay Area",
+      title: "Forward Deployed AI Engineer",
+      logoUrl: "",
       start: "Aug 2025",
       end: "Present",
       description:
-        "Building a HIPAA-compliant AI customer support platform for a Top 100 US healthcare provider with 7 autonomous voice agents, real-time speech-to-speech pipeline, and multi-agent orchestration across 5 languages, reducing call handling time by 60%. Designed tool-calling middleware with 22 LLM functions, 50+ REST endpoints, and RAG with vector search. Built an AI QC system for a national merchandise company using vision-language models, cutting manual review time by 80%. Engineered multi-provider LLM abstraction with Model Context Protocol (MCP) integration, deployed on Docker and Kubernetes.",
+        "Forward deployed with Motive Partners on LLM agents for the month-end financial close; earlier shipped a HIPAA-compliant voice platform and a vision-language QC platform.",
     },
     {
       company: "Marriott International",
@@ -94,149 +199,54 @@ export const DATA = {
       href: "https://marriott.com",
       location: "Remote, USA",
       title: "Software Engineer",
-      logoUrl: "/marriott.png",
-      start: "Aug 2023",
+      logoUrl: "",
+      start: "May 2024",
       end: "Aug 2025",
       description:
-        "Architected serverless data pipelines using AWS Lambda and Spring Boot microservices to automate ingestion of multi-GB hotel reservation data, reducing ETL batch runtime by 40%. Designed RESTful APIs and event-driven architectures with CloudWatch monitoring, achieving 99.9% uptime for analytics tools across 8,000+ hotel properties.",
-    },
-    {
-      company: "ROBOPI Lab, UF",
-      href: "https://robopi.ece.ufl.edu",
-      badges: ["Research"],
-      location: "Gainesville, FL",
-      title: "Machine Learning Researcher",
-      logoUrl: "/uf.png",
-      start: "May 2023",
-      end: "Aug 2023",
-      description:
-        "Developed UStyle, a depth-guided transformer model for underwater image enhancement in PyTorch, achieving state-of-the-art color fidelity across 7 waterbody styles. Scaled distributed training on multi-GPU clusters using PyTorch Lightning and SLURM. Published at arXiv:2503.11893.",
+        "Serverless ETL on AWS Lambda and Spring Boot microservices for reservation analytics across 8,000+ properties.",
     },
     {
       company: "Flipkart",
       href: "https://flipkart.com",
       badges: [],
-      location: "Bangalore, India",
+      location: "India",
       title: "Software Engineer",
-      logoUrl: "/flipkart.png",
+      logoUrl: "",
       start: "May 2021",
       end: "Jul 2022",
       description:
-        "Built a backend aggregation service connecting 15+ microservices with Redis and MongoDB, handling 50K+ RPM and reducing API latency by 30%. Developed a gamification engine for promotional campaigns contributing to 30% lift in conversions. Implemented JWT-based authentication with rate limiting and session integrity controls.",
+        "Java backend services handling 100K+ daily requests, an aggregator across 15+ microservices, and a rewards engine.",
     },
   ],
   education: [
     {
       school: "University of Florida",
       href: "https://ufl.edu",
-      degree: "Master of Science, Computer Science",
-      logoUrl: "/uf.png",
+      degree: "MS, Computer Science",
+      logoUrl: "",
       start: "2022",
       end: "2024",
     },
     {
-      school: "Maharaja Surajmal Institute of Technology",
+      school: "Maharaja Surajmal Institute of Technology, GGSIPU",
       href: "https://msit.in",
-      degree: "Bachelor of Technology, Computer Science",
-      logoUrl: "/msit.png",
+      degree: "BTech, Computer Science",
+      logoUrl: "",
       start: "2018",
       end: "2022",
     },
   ],
-  projects: [
-    {
-      title: "Pulse - Healthcare Voice AI Platform",
-      href: "https://pulse.useproactiveai.com",
-      dates: "Aug 2025 - Present",
-      active: true,
-      description:
-        "HIPAA-compliant AI customer support platform for healthcare with 7 autonomous voice agents, real-time speech-to-speech pipeline, multi-agent orchestration across 5 languages, and tool-calling middleware with 22 LLM functions and 50+ REST endpoints.",
-      technologies: [
-        "Python",
-        "FastAPI",
-        "Next.js",
-        "TypeScript",
-        "MongoDB",
-        "Docker",
-        "LLMs",
-        "RAG",
-        "Twilio",
-        "Tailwind CSS",
-      ],
-      links: [
-        {
-          type: "Website",
-          href: "https://pulse.useproactiveai.com",
-          icon: <Icons.globe className="size-3" />,
-        },
-      ],
-      image: "",
-      video: "",
-    },
-    {
-      title: "AI Quality Control Agent",
-      href: "#",
-      dates: "2025 - Present",
-      active: true,
-      description:
-        "LLM-powered QC system for a national enterprise merchandise company. Uses vision-language models to analyze product proofs, validates 52+ inspection rules across 6 checkpoints, cutting manual QC time by 80%.",
-      technologies: [
-        "Python",
-        "Flask",
-        "MongoDB",
-        "Gemini",
-        "OpenAI",
-        "MCP",
-        "OAuth2",
-        "Computer Vision",
-      ],
-      links: [],
-      image: "",
-      video: "",
-    },
-    {
-      title: "UStyle - Underwater Image Enhancement",
-      href: "https://arxiv.org/abs/2503.11893",
-      dates: "May 2023 - Aug 2023",
-      active: false,
-      description:
-        "Depth-guided transformer model for underwater image style transfer and enhancement, achieving state-of-the-art color fidelity across 7 waterbody styles. Published research from University of Florida ROBOPI Lab.",
-      technologies: [
-        "PyTorch",
-        "Transformers",
-        "PyTorch Lightning",
-        "SLURM",
-        "Computer Vision",
-        "Python",
-      ],
-      links: [
-        {
-          type: "Paper",
-          href: "https://arxiv.org/abs/2503.11893",
-          icon: <Icons.globe className="size-3" />,
-        },
-      ],
-      image: "",
-      video: "",
-    },
-    {
-      title: "Distributed Twitter Clone",
-      href: "#",
-      dates: "2023",
-      active: false,
-      description:
-        "Social platform using the Erlang actor model and Cowboy framework. Simulated 90K users with Zipf distribution to study throughput, fan-out, and reliability under load.",
-      technologies: [
-        "Erlang",
-        "Cowboy",
-        "Distributed Systems",
-        "Actor Model",
-      ],
-      links: [],
-      image: "",
-      video: "",
-    },
-  ],
+  projects: [] as readonly {
+    title: string;
+    href: string;
+    dates: string;
+    active: boolean;
+    description: string;
+    technologies: readonly string[];
+    links: readonly { type: string; href: string; icon: React.ReactElement }[];
+    image: string;
+    video: string;
+  }[],
   hackathons: [] as readonly {
     title: string;
     dates: string;
