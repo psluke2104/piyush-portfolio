@@ -19,8 +19,56 @@ export const DATA = {
   location: "San Francisco, CA",
   locationLink: "https://www.google.com/maps/place/san+francisco",
   role: "Forward Deployed AI Engineer",
-  headline:
-    "I build LLM agents and put them into production inside other companies' systems.",
+  headline: "Agentic systems in production.",
+  intro:
+    "I build LLM agents, deploy them inside customers' own environments, and build the evaluation that keeps them honest. Right now that is the month-end financial close at Motive Partners.",
+  avatarRemote: "https://portfolio-ps-mu.vercel.app/avatar.jpg",
+  stats: [
+    { value: 7, suffix: "", label: "production agents on one voice platform" },
+    { value: 60, suffix: "%", label: "drop in call handling time" },
+    { value: 900, suffix: "K+", label: "rows verified on every agent run" },
+    { value: 3, suffix: "", label: "industries shipped in 17 months" },
+  ],
+  runs: [
+    {
+      id: "close",
+      label: "Month-end close",
+      command: "agent run month-end-close",
+      lines: [
+        ["plan", "analyze transactions, detect accruals, reconcile"],
+        ["tool", "erp.query(transactions)"],
+        ["tool", "accruals.detect()"],
+        ["tool", "ledger.reconcile()"],
+        ["eval", "raw vs gold equivalence over 900K+ rows"],
+        ["eval", "SQL regression suite in under 30s"],
+        ["pass", "20+ data defects caught before production"],
+      ],
+    },
+    {
+      id: "voice",
+      label: "Voice agent",
+      command: "agent run member-call --lang es",
+      lines: [
+        ["route", "intake to eligibility agent, 1 of 7"],
+        ["tool", "eligibility.lookup(member)"],
+        ["rag", "verified medical policy corpus"],
+        ["tool", "claims.status(), 1 of 22 tools"],
+        ["eval", "hallucination check on the answer"],
+        ["pass", "call handling time down 60%"],
+      ],
+    },
+    {
+      id: "qc",
+      label: "Proof QC",
+      command: "agent run proof-qc",
+      lines: [
+        ["vision", "read the product proof"],
+        ["rules", "validate 52 inspection rules"],
+        ["tool", "orders.write_result()"],
+        ["pass", "about 70% of manual QC automated"],
+      ],
+    },
+  ],
   description:
     "Forward deployed AI engineer. I build LLM agents, ship them into customers' production environments, and build the evaluation that proves they work.",
   summary:
@@ -28,32 +76,6 @@ export const DATA = {
   adaptability:
     "Each engagement has been a new domain, a new stack and a new customer team: finance, healthcare and retail in 17 months, across voice, vision and text. I started as a backend engineer, published computer vision research, and still treat agents as a systems problem first.",
   avatarUrl: "",
-  shipped: [
-    {
-      system: "Month-end close agents",
-      where: "Motive Partners, private equity",
-      since: "2026",
-      result: "900K+ rows verified per run, 20+ data defects caught before production",
-    },
-    {
-      system: "Voice agent platform",
-      where: "Top-100 US health system",
-      since: "2025",
-      result: "7 agents in 5 languages, call handling time down 60%",
-    },
-    {
-      system: "Product proof QC",
-      where: "National merchandise company",
-      since: "2025",
-      result: "52 inspection rules checked, about 70% of manual QC automated",
-    },
-    {
-      system: "Reservation data pipelines",
-      where: "Marriott International",
-      since: "2024",
-      result: "8,000+ properties served, batch runtime down 40%",
-    },
-  ],
   timeline: [
     {
       dates: "Aug 2025 to now",
@@ -65,19 +87,19 @@ export const DATA = {
           name: "Deployed with Motive Partners",
           dates: "since Jul 2026",
           points: [
-            "Ship production LLM agents with the AI engineering team on AWS Bedrock that run the month-end financial close end to end: transaction analysis, accrual detection, reconciliation.",
-            "Test agents continuously against live ERP data through real-inference evaluation pipelines, so every change is proven on production data before release.",
-            "Own the verification layer: automated raw-versus-gold equivalence proofs over 900K+ rows per run, and SQL regression tooling that cut per-change verification from minutes to under 30 seconds.",
-            "Lead migration of 100+ production queries onto a governed, multi-tenant Snowflake data model, so one agent codebase serves multiple ERPs.",
+            "Ship **production LLM agents** with the AI engineering team on AWS Bedrock that run the month-end financial close end to end: transaction analysis, accrual detection, reconciliation.",
+            "Test agents continuously against live ERP data through **real-inference evaluation pipelines**, so every change is proven on production data before release.",
+            "Own the verification layer: automated raw-versus-gold equivalence proofs over **900K+ rows per run**, and SQL regression tooling that cut per-change verification from minutes to **under 30 seconds**.",
+            "Lead migration of **100+ production queries** onto a governed, multi-tenant Snowflake data model, so one agent codebase serves multiple ERPs.",
           ],
         },
         {
           name: "Healthcare and retail clients",
           dates: "Aug 2025 to Jul 2026",
           points: [
-            "Architected a HIPAA-compliant voice platform for a top-100 US health system: 7 production agents in 5 languages calling 22 LLM tools over 50+ REST endpoints, grounded in verified medical policy via RAG.",
-            "Delivered a vision-language QC platform that validates 52 inspection rules per product proof and writes results back to order management. Fine-tuned open-weight models with LoRA where off-the-shelf models plateaued.",
-            "Built a multi-provider LLM abstraction layer with Model Context Protocol integration, reused across engagements.",
+            "Architected a HIPAA-compliant voice platform for a top-100 US health system: **7 production agents** in 5 languages calling **22 LLM tools over 50+ REST endpoints**, grounded in verified medical policy via RAG.",
+            "Delivered a vision-language QC platform that validates **52 inspection rules** per product proof and writes results back to order management. Fine-tuned open-weight models with LoRA where off-the-shelf models plateaued.",
+            "Built a multi-provider LLM abstraction layer with **Model Context Protocol** integration, reused across engagements.",
           ],
         },
       ],
@@ -92,8 +114,8 @@ export const DATA = {
           name: "",
           dates: "",
           points: [
-            "Built serverless ETL on AWS Lambda and Spring Boot microservices that ingested multi-GB reservation data for analytics across 8,000+ properties.",
-            "Cut batch runtime 40% with asynchronous task design and caching, and held 99.9% uptime for analytics tooling.",
+            "Built serverless ETL on AWS Lambda and Spring Boot microservices that ingested multi-GB reservation data for analytics across **8,000+ properties**.",
+            "Cut batch runtime **40%** with asynchronous task design and caching, and held 99.9% uptime for analytics tooling.",
           ],
         },
       ],
@@ -108,7 +130,7 @@ export const DATA = {
           name: "",
           dates: "",
           points: [
-            "Built Java backend services handling 100K+ daily requests, including an aggregator across 15+ microservices and a rewards engine with a 30% conversion rate.",
+            "Built Java backend services handling **100K+ daily requests**, including an aggregator across 15+ microservices and a rewards engine with a 30% conversion rate.",
           ],
         },
       ],
@@ -116,31 +138,35 @@ export const DATA = {
   ],
   research: [
     {
-      title: "UStyle: Depth-Guided Transformer for Underwater Image Enhancement",
-      venue: "arXiv, 2025",
-      href: "https://arxiv.org/abs/2503.11893",
-      note: "Built at the University of Florida RoboPI Lab. Uses estimated depth maps as structural priors for color correction and visibility restoration.",
-      codeHref: "https://github.com/uf-robopi/UStyle",
+      title:
+        "UStyle: Waterbody Style Transfer of Underwater Scenes by Depth-Guided Feature Synthesis",
+      venue: "IEEE",
+      note: "Depth-guided style transfer for underwater images, built at the University of Florida RoboPI Lab and released with the UF7D benchmark dataset covering seven waterbody styles.",
+      links: [
+        { label: "IEEE Xplore", href: "https://ieeexplore.ieee.org/document/11359984/" },
+        { label: "arXiv", href: "https://arxiv.org/abs/2503.11893" },
+        { label: "Code and dataset", href: "https://github.com/uf-robopi/UStyle" },
+        { label: "Project page", href: "https://robopi.ece.ufl.edu/ustyle.html" },
+      ],
     },
     {
       title: "Deep Learning Based Emotion Detection in an Online Class",
-      venue: "IEEE, 2022",
-      href: "https://ieeexplore.ieee.org/document/9752940",
-      note: "",
-      codeHref: "",
+      venue: "IEEE conference paper, 2022",
+      note: "Facial emotion recognition for students in remote classrooms, to give instructors an engagement signal.",
+      links: [
+        { label: "IEEE Xplore", href: "https://ieeexplore.ieee.org/document/9752940" },
+      ],
     },
   ],
   stack: [
     {
       group: "Agents and LLMs",
-      items:
-        "Tool calling, multi-agent orchestration, MCP, RAG, agent evaluation, LangGraph, LangChain, AWS Bedrock, LoRA fine-tuning, PyTorch",
+      items: ["Tool calling", "Multi-agent orchestration", "MCP", "RAG", "Agent evaluation", "LangGraph", "LangChain", "AWS Bedrock", "LoRA fine-tuning", "PyTorch"],
     },
-    { group: "Languages", items: "Python, Java, SQL, Go, TypeScript" },
+    { group: "Languages", items: ["Python", "Java", "SQL", "Go", "TypeScript"] },
     {
       group: "Data and infrastructure",
-      items:
-        "AWS Lambda, Snowflake, dbt, Docker, Kubernetes, CI/CD, Spring Boot, REST APIs",
+      items: ["AWS Lambda", "Snowflake", "dbt", "Docker", "Kubernetes", "CI/CD", "Spring Boot", "REST APIs"],
     },
   ],
   skills: [

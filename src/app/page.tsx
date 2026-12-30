@@ -1,147 +1,192 @@
+/* eslint-disable @next/next/no-img-element */
+import AgentRun from "@/components/home/agent-run";
+import { Clock, CountUp, Spotlight } from "@/components/home/extras";
 import { DATA } from "@/data/resume";
 
+function Rich({ text }: { text: string }) {
+  return (
+    <>
+      {text.split("**").map((part, i) =>
+        i % 2 ? <strong key={i}>{part}</strong> : <span key={i}>{part}</span>
+      )}
+    </>
+  );
+}
+
 export default function Page() {
+  const mail = `mailto:${DATA.contact.email}`;
   return (
     <div className="pf">
-      <div className="pf-wrap">
-        <header className="pf-top">
-          <div className="pf-name">{DATA.name}</div>
+      <Spotlight />
+      <header className="pf-top">
+        <div className="pf-wrap pf-top-in">
+          <a href="#top" className="pf-name">
+            {DATA.name}
+            <span>.</span>
+          </a>
           <nav className="pf-nav" aria-label="Sections">
             <a href="#work">Work</a>
             <a href="#research">Research</a>
             <a href="#stack">Stack</a>
             <a href="#contact">Contact</a>
+            <Clock />
           </nav>
-        </header>
+        </div>
+      </header>
 
-        <main>
-          <section className="pf-hero">
-            <h1 className="pf-h1">{DATA.headline}</h1>
-            <p className="pf-lede">
-              <strong>{DATA.role}, {DATA.location}.</strong> {DATA.summary}
-            </p>
-          </section>
-
-          <table className="pf-ledger">
-            <caption>Systems I have shipped</caption>
-            <thead>
-              <tr>
-                <th scope="col">System</th>
-                <th scope="col">Where it runs</th>
-                <th scope="col">Since</th>
-                <th scope="col">Measured result</th>
-              </tr>
-            </thead>
-            <tbody>
-              {DATA.shipped.map((row) => (
-                <tr key={row.system}>
-                  <td className="sys">{row.system}</td>
-                  <td className="where">{row.where}</td>
-                  <td className="since">{row.since}</td>
-                  <td className="result">{row.result}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-
-          <section className="pf-section">
-            <p className="pf-prose">{DATA.adaptability}</p>
-          </section>
-
-          <section className="pf-section" id="work">
-            <h2 className="pf-h2">Work</h2>
-            {DATA.timeline.map((job) => (
-              <div className="pf-row" key={job.company}>
-                <div className="pf-when">{job.dates}</div>
-                <div>
-                  <div className="pf-role">{job.title}</div>
-                  <div className="pf-co">
-                    <a href={job.href} target="_blank" rel="noopener noreferrer">
-                      {job.company}
-                    </a>
-                  </div>
-                  {job.engagements.map((eng, i) => (
-                    <div className={eng.name ? "pf-eng" : undefined} key={i}>
-                      {eng.name && (
-                        <div className="pf-eng-name">
-                          {eng.name}
-                          <span className="pf-eng-dates">{eng.dates}</span>
-                        </div>
-                      )}
-                      <ul className="pf-points">
-                        {eng.points.map((point) => (
-                          <li key={point}>{point}</li>
-                        ))}
-                      </ul>
-                    </div>
-                  ))}
-                </div>
+      <main className="pf-wrap" id="top">
+        <section className="pf-hero">
+          <div>
+            <div className="pf-who">
+              <img className="pf-avatar" src={DATA.avatarRemote} alt="Piyush Singh" />
+              <div>
+                <strong>{DATA.role}</strong>
+                {DATA.location}
               </div>
-            ))}
-          </section>
-
-          <section className="pf-section" id="research">
-            <h2 className="pf-h2">Research</h2>
-            {DATA.research.map((paper) => (
-              <div className="pf-row" key={paper.title}>
-                <div className="pf-when">{paper.venue}</div>
-                <div>
-                  <div className="pf-paper-title">
-                    <a href={paper.href} target="_blank" rel="noopener noreferrer">
-                      {paper.title}
-                    </a>
-                  </div>
-                  {paper.note && (
-                    <p className="pf-note">
-                      {paper.note}{" "}
-                      {paper.codeHref && (
-                        <a href={paper.codeHref} target="_blank" rel="noopener noreferrer">
-                          Code and dataset
-                        </a>
-                      )}
-                    </p>
-                  )}
-                </div>
-              </div>
-            ))}
-          </section>
-
-          <section className="pf-section" id="stack">
-            <h2 className="pf-h2">Stack and education</h2>
-            {DATA.stack.map((group) => (
-              <div className="pf-row" key={group.group}>
-                <div className="pf-when">{group.group}</div>
-                <div className="pf-stack-items">{group.items}</div>
-              </div>
-            ))}
-            {DATA.education.map((ed) => (
-              <div className="pf-row" key={ed.school}>
-                <div className="pf-when">
-                  {ed.start} to {ed.end}
-                </div>
-                <div className="pf-stack-items">
-                  {ed.degree}, {ed.school}
-                </div>
-              </div>
-            ))}
-          </section>
-
-          <section className="pf-contact" id="contact">
-            <h2 className="pf-h2">Contact</h2>
-            <div className="pf-contact-line">
-              <a href={`mailto:${DATA.contact.email}`}>{DATA.contact.email}</a>
             </div>
-            <div className="pf-links">
+            <h1 className="pf-h1">{DATA.headline}</h1>
+            <p className="pf-intro">{DATA.intro}</p>
+            <div className="pf-cta">
+              <a className="pf-btn main" href={mail}>
+                Get in touch
+              </a>
+              <a className="pf-btn" href={DATA.contact.social.LinkedIn.url} target="_blank" rel="noopener noreferrer">
+                LinkedIn
+              </a>
+              <a className="pf-btn" href={DATA.contact.social.GitHub.url} target="_blank" rel="noopener noreferrer">
+                GitHub
+              </a>
+            </div>
+          </div>
+          <AgentRun runs={DATA.runs} />
+        </section>
+
+        <div className="pf-stats">
+          {DATA.stats.map((stat) => (
+            <div className="pf-stat" key={stat.label}>
+              <div className="pf-stat-n">
+                <CountUp value={stat.value} />
+                {stat.suffix && <small>{stat.suffix}</small>}
+              </div>
+              <div className="pf-stat-l">{stat.label}</div>
+            </div>
+          ))}
+        </div>
+
+        <section className="pf-section" id="work">
+          <div className="pf-head">
+            <h2 className="pf-h2">Work</h2>
+            <div className="pf-aside">Finance, healthcare and retail. Voice, vision and text.</div>
+          </div>
+          {DATA.timeline.map((job) => (
+            <div className="pf-job" key={job.company}>
+              <div>
+                <div className="pf-role">{job.title}</div>
+                <div className="pf-meta">
+                  <a href={job.href} target="_blank" rel="noopener noreferrer">
+                    {job.company}
+                  </a>
+                  <br />
+                  {job.dates}
+                </div>
+              </div>
+              <div>
+                {job.engagements.map((eng, i) => (
+                  <div className="pf-eng" key={i}>
+                    {eng.name && (
+                      <div className="pf-eng-name">
+                        {i === 0 && <span className="pf-live" aria-hidden />}
+                        {eng.name}
+                        <span className="pf-eng-dates">{eng.dates}</span>
+                      </div>
+                    )}
+                    <ul className="pf-points">
+                      {eng.points.map((point) => (
+                        <li key={point}>
+                          <Rich text={point} />
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                ))}
+              </div>
+            </div>
+          ))}
+        </section>
+
+        <section className="pf-section" id="research">
+          <div className="pf-head">
+            <h2 className="pf-h2">Research</h2>
+            <div className="pf-aside">Computer vision</div>
+          </div>
+          {DATA.research.map((paper) => (
+            <article className="pf-card" key={paper.title}>
+              <h3>{paper.title}</h3>
+              <div className="pf-venue">{paper.venue}</div>
+              <p>{paper.note}</p>
+              <div className="pf-card-links">
+                {paper.links.map((link) => (
+                  <a key={link.href} href={link.href} target="_blank" rel="noopener noreferrer">
+                    {link.label}
+                  </a>
+                ))}
+              </div>
+            </article>
+          ))}
+        </section>
+
+        <section className="pf-section" id="stack">
+          <div className="pf-head">
+            <h2 className="pf-h2">Stack</h2>
+            <div className="pf-aside">What I reach for</div>
+          </div>
+          {DATA.stack.map((group) => (
+            <div className="pf-stack-row" key={group.group}>
+              <div className="pf-stack-name">{group.group}</div>
+              <div className="pf-chips">
+                {group.items.map((item) => (
+                  <span className="pf-chip" key={item}>
+                    {item}
+                  </span>
+                ))}
+              </div>
+            </div>
+          ))}
+          <div className="pf-stack-row">
+            <div className="pf-stack-name">Education</div>
+            <div className="pf-edu">
+              {DATA.education.map((ed) => (
+                <div key={ed.school}>
+                  {ed.degree}, {ed.school}{" "}
+                  <span>
+                    {ed.start} to {ed.end}
+                  </span>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section className="pf-contact" id="contact">
+          <p>Hiring for forward deployed or applied AI work? Write to me.</p>
+          <a className="pf-mail" href={mail}>
+            {DATA.contact.email}
+          </a>
+          <footer className="pf-foot">
+            <span>
+              {DATA.name}, {DATA.location}
+            </span>
+            <nav aria-label="Profiles">
               <a href={DATA.contact.social.LinkedIn.url} target="_blank" rel="noopener noreferrer">
                 LinkedIn
               </a>
               <a href={DATA.contact.social.GitHub.url} target="_blank" rel="noopener noreferrer">
                 GitHub
               </a>
-            </div>
-          </section>
-        </main>
-      </div>
+            </nav>
+          </footer>
+        </section>
+      </main>
     </div>
   );
 }
