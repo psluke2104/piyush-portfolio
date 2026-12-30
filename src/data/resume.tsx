@@ -15,7 +15,7 @@ import { Java } from "@/components/ui/svgs/java";
 export const DATA = {
   name: "Piyush Singh",
   initials: "PS",
-  url: "https://piyush-singh.vercel.app",
+  url: "https://portfolio-ps-mu.vercel.app",
   location: "San Francisco, CA",
   locationLink: "https://www.google.com/maps/place/san+francisco",
   role: "Forward Deployed AI Engineer",
