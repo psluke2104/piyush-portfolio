@@ -29,6 +29,7 @@ type Shot = { x: number; y: number; vx: number; vy: number; len: number;
 
 const SHOT_MIN_GAP_MS = 6000;
 const SHOT_MAX_GAP_MS = 17000;
+const POINTER_REACH = 240; // px around the cursor where stars deepen
 
 function currentTheme(): "dark" | "light" {
   return document.documentElement.dataset.theme === "light" ? "light" : "dark";
@@ -103,6 +104,17 @@ export default function StarlightCanvas() {
       context.globalAlpha = 1;
     };
 
+    let pointerX = -9999;
+    let pointerY = -9999;
+    const onPointer = (event: PointerEvent) => {
+      pointerX = event.clientX;
+      pointerY = event.clientY;
+    };
+    const onPointerGone = () => {
+      pointerX = -9999;
+      pointerY = -9999;
+    };
+
     let shot: Shot | null = null;
     let nextShotAt = 0;
     let lastFrame = 0;
@@ -160,10 +172,15 @@ export default function StarlightCanvas() {
         // ease-in-out sine between a floor and max; each star has its own clock.
         // In light mode the ink is black, so "twinkle" reads as darken/lighten.
         const wave = (Math.sin((now / star.period) * Math.PI * 2 + star.phase) + 1) / 2;
-        context.globalAlpha = sky.floor + (star.max - sky.floor) * wave * wave * (3 - 2 * wave);
-        context.fillStyle = `rgb(${star.warm ? sky.warmInk : sky.ink})`;
+        const base = sky.floor + (star.max - sky.floor) * wave * wave * (3 - 2 * wave);
+        // Stars under the cursor deepen: blacker ink by day, brighter light by night.
+        const dx = star.x - pointerX, dy = star.y - pointerY;
+        const near = Math.max(0, 1 - Math.hypot(dx, dy) / POINTER_REACH);
+        const lift = near * near;
+        context.globalAlpha = base + (1 - base) * lift;
+        context.fillStyle = `rgb(${star.warm && lift < 0.2 ? sky.warmInk : sky.ink})`;
         context.beginPath();
-        context.arc(star.x * dpr, star.y * dpr, star.r * dpr, 0, Math.PI * 2);
+        context.arc(star.x * dpr, star.y * dpr, star.r * (1 + lift * 1.5) * dpr, 0, Math.PI * 2);
         context.fill();
       }
       context.globalAlpha = 1;
@@ -225,7 +242,11 @@ export default function StarlightCanvas() {
     window.addEventListener("resize", onResize);
     document.addEventListener("visibilitychange", onVisibility);
     window.addEventListener("pf-theme", rebuild);
+    window.addEventListener("pointermove", onPointer, { passive: true });
+    document.documentElement.addEventListener("pointerleave", onPointerGone);
     return () => {
+      window.removeEventListener("pointermove", onPointer);
+      document.documentElement.removeEventListener("pointerleave", onPointerGone);
       running = false;
       cancelAnimationFrame(raf);
       clearTimeout(resizeTimer);
