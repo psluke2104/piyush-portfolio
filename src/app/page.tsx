@@ -50,6 +50,9 @@ export default function Page() {
               <a className="pf-btn main" href={mail}>
                 Get in touch
               </a>
+              <a className="pf-btn" href="/Piyush_Singh_Resume.pdf" target="_blank" rel="noopener noreferrer">
+                Résumé
+              </a>
               <a className="pf-btn" href={DATA.contact.social.LinkedIn.url} target="_blank" rel="noopener noreferrer">
                 LinkedIn
               </a>
