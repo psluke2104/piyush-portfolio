@@ -321,10 +321,21 @@
 .pf-role { font-size: 1.25rem; font-weight: 600; letter-spacing: -0.015em; line-height: 1.3; }
 .pf-meta { font-family: var(--font-mono); font-size: 0.8125rem; color: var(--faint); margin-top: 0.6rem; line-height: 1.7; }
 .pf-meta a:hover { color: var(--text); }
-.pf-eng + .pf-eng { margin-top: 1.75rem; }
-.pf-eng-name { display: inline-flex; align-items: center; gap: 0.6rem; font-weight: 600; font-size: 0.9375rem; margin-bottom: 0.35rem; }
-.pf-live { width: 0.5rem; height: 0.5rem; border-radius: 99px; background: var(--ok); box-shadow: 0 0 0 4px rgb(125 220 154 / 0.15); }
-.pf-eng-dates { color: var(--faint); font-weight: 400; font-family: var(--font-mono); font-size: 0.75rem; }
+.pf-eng { border: 1px solid var(--line); border-radius: 12px; background: rgb(23 22 29 / 0.6); transition: border-color 0.2s; }
+.pf-eng + .pf-eng { margin-top: 0.75rem; }
+.pf-eng:hover { border-color: #3d3a48; }
+.pf-eng[open] { background: var(--panel); }
+.pf-eng summary { display: flex; align-items: center; gap: 0.65rem; padding: 0.95rem 1.15rem; cursor: pointer; list-style: none; border-radius: 12px; }
+.pf-eng summary::-webkit-details-marker { display: none; }
+.pf-eng summary:focus-visible { outline: 2px solid var(--hot); outline-offset: 2px; }
+.pf-eng-name { font-weight: 600; font-size: 0.9688rem; }
+.pf-live { width: 0.5rem; height: 0.5rem; border-radius: 99px; background: var(--ok); box-shadow: 0 0 0 4px rgb(125 220 154 / 0.15); flex: none; }
+.pf-eng-dates { color: var(--faint); font-family: var(--font-mono); font-size: 0.75rem; }
+.pf-toggle { margin-left: auto; position: relative; width: 0.8rem; height: 0.8rem; flex: none; }
+.pf-toggle::before, .pf-toggle::after { content: ""; position: absolute; left: 0; top: 50%; width: 100%; height: 1.5px; background: var(--dim); transition: transform 0.2s; }
+.pf-toggle::after { transform: rotate(90deg); }
+.pf-eng[open] .pf-toggle::after { transform: rotate(0deg); }
+.pf-points { padding: 0 1.15rem 1.15rem; }
 .pf-points li { position: relative; padding-left: 1.5rem; margin-top: 0.75rem; color: var(--dim); line-height: 1.6; font-size: 1.0313rem; max-width: 44rem; }
 .pf-points li::before { content: ""; position: absolute; left: 0; top: 0.8em; width: 0.6rem; height: 1.5px; background: var(--hot); }
 .pf-points strong { color: var(--text); font-weight: 600; }
@@ -370,5 +381,6 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .pf-line, .pf-caret { animation: none; }
+  .pf-toggle::before, .pf-toggle::after { transition: none; }
   .pf-btn { transition: none; }
 }

@@ -76,7 +76,7 @@ export default function Page() {
         <section className="pf-section" id="work">
           <div className="pf-head">
             <h2 className="pf-h2">Work</h2>
-            <div className="pf-aside">Finance, healthcare and retail. Voice, vision and text.</div>
+            <div className="pf-aside">Select a role to see the detail</div>
           </div>
           {DATA.timeline.map((job) => (
             <div className="pf-job" key={job.company}>
@@ -91,24 +91,27 @@ export default function Page() {
                 </div>
               </div>
               <div>
-                {job.engagements.map((eng, i) => (
-                  <div className="pf-eng" key={i}>
-                    {eng.name && (
-                      <div className="pf-eng-name">
-                        {i === 0 && <span className="pf-live" aria-hidden />}
-                        {eng.name}
-                        <span className="pf-eng-dates">{eng.dates}</span>
-                      </div>
-                    )}
-                    <ul className="pf-points">
-                      {eng.points.map((point) => (
-                        <li key={point}>
-                          <Rich text={point} />
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                ))}
+                {job.engagements.map((eng, i) => {
+                  const open = job === DATA.timeline[0] && i === 0;
+                  const label = eng.name || "What I did";
+                  return (
+                    <details className="pf-eng" key={i} open={open}>
+                      <summary>
+                        {open && <span className="pf-live" aria-hidden />}
+                        <span className="pf-eng-name">{label}</span>
+                        {eng.dates && <span className="pf-eng-dates">{eng.dates}</span>}
+                        <span className="pf-toggle" aria-hidden />
+                      </summary>
+                      <ul className="pf-points">
+                        {eng.points.map((point) => (
+                          <li key={point}>
+                            <Rich text={point} />
+                          </li>
+                        ))}
+                      </ul>
+                    </details>
+                  );
+                })}
               </div>
             </div>
           ))}

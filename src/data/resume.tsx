@@ -24,10 +24,10 @@ export const DATA = {
     "I build LLM agents, deploy them inside customers' own environments, and build the evaluation that keeps them honest. Right now that is the month-end financial close at Motive Partners.",
   avatarRemote: "https://portfolio-ps-mu.vercel.app/avatar.jpg",
   stats: [
-    { value: 7, suffix: "", label: "production agents on one voice platform" },
-    { value: 60, suffix: "%", label: "drop in call handling time" },
     { value: 900, suffix: "K+", label: "rows verified on every agent run" },
-    { value: 3, suffix: "", label: "industries shipped in 17 months" },
+    { value: 100, suffix: "+", label: "production queries moved to a governed data model" },
+    { value: 20, suffix: "+", label: "data defects caught before production" },
+    { value: 30, suffix: "s", label: "to verify a change, down from minutes" },
   ],
   runs: [
     {
