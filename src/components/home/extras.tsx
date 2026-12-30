@@ -14,10 +14,7 @@ export function Spotlight() {
     return () => window.removeEventListener("pointermove", move);
   }, []);
   return (
-    <>
-      <div className="pf-grid" aria-hidden />
-      <div className="pf-glow" aria-hidden />
-    </>
+<div className="pf-glow" aria-hidden />
   );
 }
 

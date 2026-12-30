@@ -1,6 +1,8 @@
 /* eslint-disable @next/next/no-img-element */
 import AgentRun from "@/components/home/agent-run";
 import { Clock, CountUp, Spotlight } from "@/components/home/extras";
+import Starlight from "@/components/home/starlight";
+import { ThemeToggle } from "@/components/home/theme";
 import { DATA } from "@/data/resume";
 
 function Rich({ text }: { text: string }) {
@@ -17,6 +19,7 @@ export default function Page() {
   const mail = `mailto:${DATA.contact.email}`;
   return (
     <div className="pf">
+      <Starlight />
       <Spotlight />
       <header className="pf-top">
         <div className="pf-wrap pf-top-in">
@@ -30,6 +33,7 @@ export default function Page() {
             <a href="#stack">Stack</a>
             <a href="#contact">Contact</a>
             <Clock />
+            <ThemeToggle />
           </nav>
         </div>
       </header>

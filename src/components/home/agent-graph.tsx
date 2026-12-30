@@ -1,15 +1,14 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { Run } from "@/components/home/agent-run";
 
 type Api = { sync: (count: number, animateLast: boolean) => void };
 
-const HOT = 0xff8a5b;
-const OK = 0x7ddc9a;
-const TEXT = 0xf3f1ec;
-const DIM = 0x55506a;
-const EDGE = 0x35323f;
+const PALETTE = {
+  dark: { HOT: 0xff8a5b, OK: 0x7ddc9a, TEXT: 0xf5f5f7, DIM: 0x4a4a52, EDGE: 0x2e2e33, DUST: 0x8a8a94, glow: 0.85, additive: true },
+  light: { HOT: 0xc2470f, OK: 0x1a7f4b, TEXT: 0x1d1d1f, DIM: 0xb9b3a6, EDGE: 0xd3cdc0, DUST: 0x6e6a60, glow: 0.4, additive: false },
+} as const;
 
 export default function AgentGraph({
   run,
@@ -24,6 +23,14 @@ export default function AgentGraph({
   const api = useRef<Api | null>(null);
   const shownRef = useRef(shown);
   shownRef.current = shown;
+  const [theme, setTheme] = useState<"dark" | "light">("dark");
+
+  useEffect(() => {
+    const read = () => setTheme(document.documentElement.dataset.theme === "light" ? "light" : "dark");
+    read();
+    window.addEventListener("pf-theme", read);
+    return () => window.removeEventListener("pf-theme", read);
+  }, []);
 
   useEffect(() => {
     let disposed = false;
@@ -33,6 +40,7 @@ export default function AgentGraph({
       const THREE = await import("three");
       const el = wrap.current;
       if (disposed || !el) return;
+      const { HOT, OK, TEXT, DIM, EDGE, DUST, glow: glowAlpha, additive } = PALETTE[theme];
 
       const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       // WebGL when the browser has it; otherwise the same graph drawn on a 2D canvas
@@ -113,7 +121,7 @@ export default function AgentGraph({
           color: HOT,
           transparent: true,
           opacity: 0,
-          blending: THREE.AdditiveBlending,
+          blending: additive ? THREE.AdditiveBlending : THREE.NormalBlending,
           depthWrite: false,
         });
         const glow = new THREE.Sprite(glowMat);
@@ -185,7 +193,7 @@ export default function AgentGraph({
         dust[i + 2] = (Math.random() - 0.5) * 7 - 1;
       }
       dustGeo.setAttribute("position", new THREE.BufferAttribute(dust, 3));
-      const dustMat = new THREE.PointsMaterial({ color: 0x8a86a0, size: 0.035, transparent: true, opacity: 0.55 });
+      const dustMat = new THREE.PointsMaterial({ color: DUST, size: 0.035, transparent: true, opacity: 0.55 });
       group.add(new THREE.Points(dustGeo, dustMat));
       disposables.push(dustGeo, dustMat);
 
@@ -203,7 +211,7 @@ export default function AgentGraph({
         n.edgeHex = n.role === "pass" ? OK : HOT;
         n.mat.color.setHex(color);
         n.glowMat.color.setHex(n.role === "hub" ? HOT : color);
-        n.glowMat.opacity = 0.85;
+        n.glowMat.opacity = glowAlpha;
         if (n.edgeMat) n.edgeMat.color.setHex(n.role === "pass" ? OK : HOT);
         if (n.label) n.label.classList.add("on");
         if (flare) n.flare = 1;
@@ -357,7 +365,7 @@ export default function AgentGraph({
           `rgba(${(hex >> 16) & 255},${(hex >> 8) & 255},${hex & 255},${a})`;
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
         ctx.clearRect(0, 0, w, h);
-        ctx.fillStyle = "rgba(138,134,160,0.45)";
+        ctx.fillStyle = css(DUST, 0.45);
         for (let i = 0; i < dust.length; i += 3) {
           const [x, y] = place(v2.set(dust[i], dust[i + 1], dust[i + 2]));
           ctx.fillRect(x, y, 1.2, 1.2);
@@ -372,15 +380,15 @@ export default function AgentGraph({
           ctx!.lineTo(n.sx, n.sy);
           ctx!.stroke();
         });
-        ctx.globalCompositeOperation = "lighter";
+        ctx.globalCompositeOperation = additive ? "lighter" : "source-over";
         nodes.forEach((n, i) => {
           if (!n.lit) return;
           const base = i === hub ? 1.5 : n.role === "pass" ? 1.35 : 1;
           const r = 0.75 * base * (1 + n.flare * 1.6) * n.px;
           const glowHex = n.role === "hub" ? HOT : n.hex;
           const halo = ctx!.createRadialGradient(n.sx, n.sy, 0, n.sx, n.sy, r);
-          halo.addColorStop(0, css(glowHex, 0.55));
-          halo.addColorStop(0.35, css(glowHex, 0.18));
+          halo.addColorStop(0, css(glowHex, additive ? 0.55 : 0.3));
+          halo.addColorStop(0.35, css(glowHex, additive ? 0.18 : 0.1));
           halo.addColorStop(1, css(glowHex, 0));
           ctx!.fillStyle = halo;
           ctx!.fillRect(n.sx - r, n.sy - r, r * 2, r * 2);
@@ -422,7 +430,7 @@ export default function AgentGraph({
       disposed = true;
       cleanup();
     };
-  }, [run]);
+  }, [run, theme]);
 
   useEffect(() => {
     api.current?.sync(shown, true);
