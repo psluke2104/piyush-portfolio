@@ -35,14 +35,25 @@ export default function AgentGraph({
       if (disposed || !el) return;
 
       const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      let renderer: InstanceType<typeof THREE.WebGLRenderer>;
+      // WebGL when the browser has it; otherwise the same graph drawn on a 2D canvas
+      let renderer: InstanceType<typeof THREE.WebGLRenderer> | null = null;
+      let ctx: CanvasRenderingContext2D | null = null;
+      let canvas: HTMLCanvasElement;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const probe = document.createElement("canvas");
+      const hasGl = !!(probe.getContext("webgl2") || probe.getContext("webgl"));
       try {
+        if (!hasGl) throw new Error("no webgl");
         renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+        renderer.setPixelRatio(dpr);
+        canvas = renderer.domElement;
       } catch {
-        return;
+        renderer = null;
+        canvas = document.createElement("canvas");
+        ctx = canvas.getContext("2d");
+        if (!ctx) return;
       }
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-      el.prepend(renderer.domElement);
+      el.prepend(canvas);
       const labelLayer = el.querySelector<HTMLDivElement>(".pf-graph-labels")!;
       labelLayer.innerHTML = "";
 
@@ -77,6 +88,11 @@ export default function AgentGraph({
         lit: boolean;
         flare: number;
         source: number;
+        hex: number;
+        edgeHex: number;
+        sx: number;
+        sy: number;
+        px: number;
         edgeMat: InstanceType<typeof THREE.LineBasicMaterial> | null;
       };
       const nodes: Node[] = [];
@@ -121,7 +137,7 @@ export default function AgentGraph({
           label.textContent = text;
           labelLayer.appendChild(label);
         }
-        nodes.push({ pos, mesh, mat, glow, glowMat, label, role, lit: false, flare: 0, source, edgeMat });
+        nodes.push({ pos, mesh, mat, glow, glowMat, label, role, lit: false, flare: 0, source, edgeMat, hex: DIM, edgeHex: EDGE, sx: 0, sy: 0, px: 40 });
         return nodes.length - 1;
       };
 
@@ -183,6 +199,8 @@ export default function AgentGraph({
         const n = nodes[i];
         const color = n.role === "pass" ? OK : n.role === "hub" ? TEXT : HOT;
         n.lit = true;
+        n.hex = color;
+        n.edgeHex = n.role === "pass" ? OK : HOT;
         n.mat.color.setHex(color);
         n.glowMat.color.setHex(n.role === "hub" ? HOT : color);
         n.glowMat.opacity = 0.85;
@@ -196,6 +214,8 @@ export default function AgentGraph({
         nodes.forEach((n) => {
           n.lit = false;
           n.flare = 0;
+          n.hex = DIM;
+          n.edgeHex = EDGE;
           n.mat.color.setHex(DIM);
           n.glowMat.opacity = 0;
           if (n.edgeMat) n.edgeMat.color.setHex(EDGE);
@@ -231,7 +251,11 @@ export default function AgentGraph({
         const w = el.clientWidth;
         const h = el.clientHeight;
         if (!w || !h) return;
-        renderer.setSize(w, h, false);
+        if (renderer) renderer.setSize(w, h, false);
+        else {
+          canvas.width = Math.round(w * dpr);
+          canvas.height = Math.round(h * dpr);
+        }
         camera.aspect = w / h;
         camera.position.set(0, 0, 8.4 * Math.max(1, 1.9 / camera.aspect));
         camera.updateProjectionMatrix();
@@ -272,6 +296,7 @@ export default function AgentGraph({
       io.observe(el);
 
       const v = new THREE.Vector3();
+      const v2 = new THREE.Vector3();
       let raf = 0;
       let prev = performance.now();
       const frame = (t: number) => {
@@ -301,22 +326,80 @@ export default function AgentGraph({
 
         const w = el.clientWidth;
         const h = el.clientHeight;
+        scene.updateMatrixWorld();
+        camera.updateMatrixWorld();
+        const focal = h / (2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)));
+        const place = (local: InstanceType<typeof THREE.Vector3>) => {
+          v.copy(local);
+          group.localToWorld(v);
+          const depth = Math.max(0.5, camera.position.z - v.z);
+          v.project(camera);
+          return [(v.x * 0.5 + 0.5) * w, (-v.y * 0.5 + 0.5) * h, focal / depth] as const;
+        };
         nodes.forEach((n, i) => {
           n.flare = Math.max(0, n.flare - dt * 1.8);
           const base = i === hub ? 1.5 : n.role === "pass" ? 1.35 : n.role === "idle" ? 0.7 : 1;
           n.mesh.scale.setScalar(base * (1 + n.flare * 0.9));
           n.glow.scale.setScalar(1.5 * base * (1 + n.flare * 1.6));
+          [n.sx, n.sy, n.px] = place(n.pos);
           if (n.label) {
-            v.copy(n.pos);
-            group.localToWorld(v);
-            v.project(camera);
-            const x = (v.x * 0.5 + 0.5) * w;
-            const y = (-v.y * 0.5 + 0.5) * h;
             const above = n.pos.y >= 0;
-            n.label.style.transform = `translate(${x}px, ${y}px) translate(-50%, ${above ? "-190%" : "110%"})`;
+            n.label.style.transform = `translate(${n.sx}px, ${n.sy}px) translate(-50%, ${above ? "-190%" : "110%"})`;
           }
         });
-        renderer.render(scene, camera);
+
+        if (renderer) {
+          renderer.render(scene, camera);
+          return;
+        }
+        if (!ctx) return;
+        const css = (hex: number, a = 1) =>
+          `rgba(${(hex >> 16) & 255},${(hex >> 8) & 255},${hex & 255},${a})`;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctx.clearRect(0, 0, w, h);
+        ctx.fillStyle = "rgba(138,134,160,0.45)";
+        for (let i = 0; i < dust.length; i += 3) {
+          const [x, y] = place(v2.set(dust[i], dust[i + 1], dust[i + 2]));
+          ctx.fillRect(x, y, 1.2, 1.2);
+        }
+        ctx.lineWidth = 1;
+        nodes.forEach((n) => {
+          if (n.source < 0) return;
+          const from = nodes[n.source];
+          ctx!.strokeStyle = css(n.edgeHex, n.edgeHex === EDGE ? 0.9 : 0.75);
+          ctx!.beginPath();
+          ctx!.moveTo(from.sx, from.sy);
+          ctx!.lineTo(n.sx, n.sy);
+          ctx!.stroke();
+        });
+        ctx.globalCompositeOperation = "lighter";
+        nodes.forEach((n, i) => {
+          if (!n.lit) return;
+          const base = i === hub ? 1.5 : n.role === "pass" ? 1.35 : 1;
+          const r = 0.75 * base * (1 + n.flare * 1.6) * n.px;
+          const glowHex = n.role === "hub" ? HOT : n.hex;
+          const halo = ctx!.createRadialGradient(n.sx, n.sy, 0, n.sx, n.sy, r);
+          halo.addColorStop(0, css(glowHex, 0.55));
+          halo.addColorStop(0.35, css(glowHex, 0.18));
+          halo.addColorStop(1, css(glowHex, 0));
+          ctx!.fillStyle = halo;
+          ctx!.fillRect(n.sx - r, n.sy - r, r * 2, r * 2);
+        });
+        ctx.globalCompositeOperation = "source-over";
+        nodes.forEach((n, i) => {
+          const base = i === hub ? 1.5 : n.role === "pass" ? 1.35 : n.role === "idle" ? 0.7 : 1;
+          ctx!.fillStyle = css(n.hex);
+          ctx!.beginPath();
+          ctx!.arc(n.sx, n.sy, 0.1 * base * (1 + n.flare * 0.9) * n.px, 0, Math.PI * 2);
+          ctx!.fill();
+        });
+        pulses.forEach((p) => {
+          const [x, y, px] = place(p.mesh.position);
+          ctx!.fillStyle = css(nodes[p.to].role === "pass" ? OK : HOT);
+          ctx!.beginPath();
+          ctx!.arc(x, y, 0.07 * px, 0, Math.PI * 2);
+          ctx!.fill();
+        });
       };
       raf = requestAnimationFrame(frame);
 
@@ -328,8 +411,8 @@ export default function AgentGraph({
         window.removeEventListener("pointermove", move);
         window.removeEventListener("pointerup", up);
         disposables.forEach((d) => d.dispose());
-        renderer.dispose();
-        renderer.domElement.remove();
+        renderer?.dispose();
+        canvas.remove();
         labelLayer.innerHTML = "";
         api.current = null;
       };
