@@ -1,13 +1,19 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import AgentGraph from "@/components/home/agent-graph";
 
 type Run = {
   readonly id: string;
   readonly label: string;
   readonly command: string;
   readonly lines: readonly (readonly [string, string])[];
+  readonly hub: string;
+  readonly idle: number;
+  readonly graph: readonly (readonly [string, string])[];
 };
+
+export type { Run };
 
 export default function AgentRun({ runs }: { runs: readonly Run[] }) {
   const [active, setActive] = useState(0);
@@ -35,6 +41,8 @@ export default function AgentRun({ runs }: { runs: readonly Run[] }) {
   }, [active, turn, run.lines.length]);
 
   return (
+    <div className="pf-stage">
+      <AgentGraph run={run} shown={shown} turn={turn} />
     <div className="pf-term">
       <div className="pf-term-bar" role="tablist" aria-label="Example agent runs">
         {runs.map((r, i) => (
@@ -63,8 +71,9 @@ export default function AgentRun({ runs }: { runs: readonly Run[] }) {
         {!done && <span className="pf-caret" aria-hidden />}
       </div>
       <div className="pf-term-foot">
-        Illustration of systems I have shipped. The results are real.
+        Illustration of systems I have shipped. The results are real. Drag the graph to turn it.
       </div>
+    </div>
     </div>
   );
 }
