@@ -212,7 +212,7 @@ export const DATA = {
   ],
   navbar: [{ href: "/", icon: HomeIcon, label: "Home" }],
   contact: {
-    email: "piyushsingh2104@gmail.com",
+    email: "piyushsingh21042000@gmail.com",
     tel: "",
     social: {
       GitHub: {
@@ -229,7 +229,7 @@ export const DATA = {
       },
       email: {
         name: "Send Email",
-        url: "mailto:piyushsingh2104@gmail.com",
+        url: "mailto:piyushsingh21042000@gmail.com",
         icon: Icons.email,
         navbar: true,
       },
